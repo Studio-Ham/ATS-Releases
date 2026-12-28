@@ -1,14 +1,75 @@
-# ATS Releases
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="ATS, Agent Token Status. 코딩 에이전트의 남은 한도를 macOS 메뉴바에서 바로 확인하세요.">
+</p>
 
-Downloads and release notes for ATS (Agent Token Status).
+<p align="center">
+  <a href="https://github.com/Studio-Ham/ATS-Releases/releases/latest"><img src="./assets/readme/download.svg" width="280" alt="macOS용 ATS 다운로드"></a>
+</p>
 
-## ATS 사용 안내
+<p align="center">무료 · macOS 13 이상 · Apple Silicon</p>
 
-ATS는 macOS 메뉴바에서 Codex, Claude Code, Antigravity의 잔여 한도와 초기화 시각을 보여줍니다. Apple Silicon Mac과 macOS 13 이상이 필요합니다.
+**ATS는 Codex, Claude Code, Antigravity의 남은 한도와 초기화 시각을 메뉴바에 보여 줍니다.** 터미널이나 웹 페이지를 열지 않아도 지금 얼마나 더 쓸 수 있는지 알 수 있습니다.
 
-- 메뉴바 아이콘을 누르면 서비스별 한도와 초기화 시각이 표시됩니다. 톱니바퀴 버튼에서 메뉴바 표시 형식과 갱신 주기를 선택할 수 있습니다.
-- Codex는 ATS에서 ChatGPT 계정으로 연결합니다. Claude Code와 Antigravity는 해당 명령줄 도구를 Mac에 설치한 뒤 ATS의 설정에서 계정을 연결합니다.
-- **설정 > 일반 > 자동 실행**에서 로그인 시 실행과 예기치 않은 종료 후 복구를 켤 수 있습니다. macOS가 요청하면 시스템 설정의 로그인 항목에서 백그라운드 실행을 허용하세요.
-- **더 보기 > 문제 보고…**에서 공개 GitHub 이슈를 작성할 수 있습니다. 진단 기록을 첨부하려면 **진단 기록 복사**를 누른 뒤 공유할 내용을 확인하고 붙여 넣으세요.
+*ATS shows your remaining Codex, Claude Code and Antigravity limits in the macOS menu bar.*
 
-[문제 보고 및 지원](https://github.com/Studio-Ham/ATS-Releases/issues) · [개인정보 처리방침](PRIVACY.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/showcase-dark.png">
+  <img src="./assets/readme/showcase-light.png" width="100%" alt="메뉴바의 Codex, Claude Code, Antigravity 항목과 각 항목을 눌렀을 때 열리는 한도 창. 5시간 한도와 주간 한도의 남은 비율과 초기화 시각이 보입니다.">
+</picture>
+
+## 설치
+
+1. [최신 버전](https://github.com/Studio-Ham/ATS-Releases/releases/latest)에서 `.dmg` 파일을 받습니다.
+2. 파일을 열고 **ATS**를 **응용 프로그램** 폴더로 옮깁니다.
+3. ATS를 실행하고 메뉴바에 생긴 아이콘을 눌러 계정을 연결합니다.
+
+## 계정 연결
+
+쓰는 서비스만 연결하면 됩니다. 나머지는 설정에서 숨길 수 있습니다.
+
+| 서비스 | 먼저 필요한 것 |
+| --- | --- |
+| **Codex** | 없음. ChatGPT 계정으로 바로 로그인 |
+| **Claude Code** | [Claude Code](https://code.claude.com/docs/en/setup) 설치 |
+| **Antigravity** | [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) 1.5.28 이상 설치 |
+
+<details>
+<summary>설치했는데 ATS가 찾지 못한다면</summary>
+
+<br>
+
+ATS는 아래 위치에 설치된 도구만 사용합니다. 다른 방법으로 설치했다면 공식 설치 방법으로 다시 설치해 주세요.
+
+- Claude Code: `~/.local/bin/claude`
+- Antigravity CLI: `~/.local/bin/agy`
+
+</details>
+
+## 할 수 있는 일
+
+- **원하는 만큼만 표시:** 5시간, 주간, 둘 다, 아이콘만 중에서 고릅니다.
+- **자동 새로고침:** 1분, 5분, 15분마다 한도를 다시 확인합니다.
+- **작업 중 표시:** 에이전트가 일하는 동안 아이콘이 움직입니다. Codex와 Claude Code는 설정의 **대화 감지**에서 폴더 읽기를 허용해야 합니다.
+- **자동 실행:** Mac에 로그인하면 ATS가 함께 켜집니다.
+- **업데이트 알림:** 새 버전이 나오면 앱에서 알려 줍니다.
+
+## 메뉴바 숫자 읽기
+
+숫자는 **남은 비율**입니다. `5H 72%`는 5시간 한도가 72% 남았다는 뜻입니다.
+
+| 표시 | 뜻 |
+| --- | --- |
+| `5H` / `W` | 5시간 한도 / 주간 한도 |
+| `0%` | 한도를 모두 사용함 |
+| `—` | 아직 확인하지 못했거나 해당 한도가 없음 |
+| `38%?` | 일부 모델의 한도를 확인하지 못함 |
+
+Antigravity는 모델 그룹마다 한도가 다릅니다. 메뉴바에는 가장 적게 남은 그룹이 표시됩니다.
+
+## 개인정보와 문의
+
+ATS는 자체 계정 서버를 운영하지 않습니다. 로그인과 한도 조회는 각 서비스의 명령줄 도구가 처리합니다. 자세한 내용은 [개인정보 처리방침](PRIVACY.md)에 있습니다.
+
+문제가 생기면 앱의 **더 보기 > 문제 보고…** 또는 [Issues](https://github.com/Studio-Ham/ATS-Releases/issues)에 남겨 주세요. Issues는 누구나 볼 수 있으니 개인정보는 빼고 적어 주세요.
+
+<sub>ATS는 비공식 앱입니다. OpenAI, Anthropic, Google과 제휴하거나 이들이 제작한 제품이 아닙니다.</sub>
