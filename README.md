@@ -6,7 +6,10 @@
   <a href="https://github.com/Studio-Ham/ATS-Releases/releases/latest"><img src="./assets/readme/download.svg" width="280" alt="macOS용 ATS 다운로드"></a>
 </p>
 
-<p align="center">무료 · macOS 13 이상 · Apple Silicon</p>
+<p align="center">
+  무료 · macOS 13 이상 · Apple Silicon<br>
+  <a href="https://github.com/Studio-Ham/ATS-Releases/releases"><img src="https://img.shields.io/github/downloads/Studio-Ham/ATS-Releases/ATS.dmg?displayAssetName=false&amp;label=누적%20다운로드&amp;labelColor=436456&amp;color=013B24" alt="ATS.dmg 누적 다운로드 수"></a>
+</p>
 
 **ATS는 Codex, Claude Code, Antigravity의 남은 한도와 초기화 시각을 메뉴바에 보여 줍니다.** 터미널이나 웹 페이지를 열지 않아도 지금 얼마나 더 쓸 수 있는지 알 수 있습니다.
 
